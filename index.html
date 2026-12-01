@@ -1084,6 +1084,33 @@
       showFileName(fileInput.files[0]);
     }
   });
+  // Also send each application to the Bando hiring dashboard (RSVP list), then continue to the email form.
+  const HIRING_API = 'https://script.google.com/macros/s/AKfycbwTqY2LNDvmlK393l1_flY2BpBdI9HaccocnU2wXdecvdMDuHhiPtZAzI7M7Ik-xxW-/exec';
+  const applyForm = document.getElementById('apply-form');
+  let sentToDashboard = false;
+  applyForm.addEventListener('submit', async (e) => {
+    if (sentToDashboard || !/^https:/.test(HIRING_API)) return;
+    if (!applyForm.checkValidity()) return;
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    const v = n => (applyForm.elements[n] || {}).value || '';
+    const answers = { first: v('First Name'), last: v('Last Name'), email: v('Email'), phone: v('Phone'), position: v('Position'),
+      availability: v('Availability'), jobfair: v('Job Fair RSVP'), message: v('Message') };
+    let file = null;
+    const f = fileInput.files[0];
+    if (f && f.size < 8e6) {
+      file = await new Promise(res => { const r = new FileReader(); r.onload = () => res({ name: f.name, type: f.type, data: String(r.result).split(',')[1] }); r.onerror = () => res(null); r.readAsDataURL(f); });
+    }
+    try {
+      await Promise.race([
+        fetch(HIRING_API, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ type: 'rsvp', answers, file }) }),
+        new Promise(r => setTimeout(r, 12000))
+      ]);
+    } catch (err) {}
+    sentToDashboard = true;
+    applyForm.submit();
+  });
   document.querySelectorAll('.job-apply').forEach(btn => {
     btn.addEventListener('click', (e) => {
       const card = e.currentTarget.closest('.job-card');
