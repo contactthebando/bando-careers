@@ -803,11 +803,20 @@
     .positions-header { align-items: start; }
     .footer-inner { padding: 48px 16px; }
   }
+  .fair-banner{background:var(--gold);color:#111;border-bottom:3px solid #111;position:relative;z-index:3}
+  .fair-inner{max-width:1240px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+  .fair-title{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:clamp(1.1rem,2.4vw,1.5rem);line-height:1.1}
+  .fair-text{font-weight:700;font-size:.98rem;max-width:620px}
+  .fair-cta{background:#111;color:var(--gold);text-decoration:none;font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:1px;padding:12px 20px;min-height:46px;display:inline-flex;align-items:center}
+  .fair-cta:hover{background:#000;color:#ffd83d}
+  .job-desc{color:#d1cbbf;font-size:1rem;max-width:760px;margin-top:10px}
+  .job-look{color:var(--ash);font-size:.95rem;margin-top:8px;max-width:760px}
+  .job-look strong{color:var(--gold);text-transform:uppercase;letter-spacing:.5px;font-size:.85rem}
 </style>
 </head>
 <body>
 <div class="top-strip" aria-hidden="true">
-  <span>Now Hiring • The Bando ATL • West Side Energy • Real Ones Only • Pull Up And Apply • Built Different • Hold It Down • Now Hiring • The Bando ATL • West Side Energy • Real Ones Only • Pull Up And Apply • </span>
+  <span>Now Hiring • Job Fair Dec 8 &amp; Dec 15 • The Bando ATL • West Side Energy • Real Ones Only • Pull Up And Apply • Now Hiring • Job Fair Dec 8 &amp; Dec 15 • The Bando ATL • West Side Energy • Real Ones Only • Pull Up And Apply • </span>
 </div>
 <div class="hazard-bar" aria-hidden="true"></div>
 <header>
@@ -823,14 +832,23 @@
   </nav>
 </header>
 <main>
+  <section class="fair-banner" aria-label="Job fair">
+    <div class="fair-inner">
+      <div>
+        <div class="fair-title">Job Fair · Tuesday, Dec 8 &amp; Tuesday, Dec 15 · 11am–3pm</div>
+        <p class="fair-text">Pull up to The Bando, 3050 MLK Jr Dr SW. Walk-ins welcome, and everyone gets an on-the-spot interview. RSVP below to lock in your spot.</p>
+      </div>
+      <a href="#apply" class="fair-cta">RSVP Now</a>
+    </div>
+  </section>
   <section class="hero">
     <div class="spray-stamp stamp-hero" aria-hidden="true">Real Ones<br>Only</div>
     <div class="hero-inner">
       <div class="hero-copy">
         <div class="eyebrow">West Atlanta · now hiring</div>
-        <h1 class="spray-behind">Come work at <span class="accent drip-wrap">The Bando</span></h1>
+        <h1 class="spray-behind">Want to work at <span class="accent drip-wrap">The Bando?</span></h1>
         <p>
-          We are looking for people who can keep up, stay sharp, and hold it down when the line gets crazy. If you know how to hustle, move with purpose, and keep your attitude right, pull up and apply.
+          We're not just slinging Crack Wings. We're building a whole culture in the heart of the West End. If you bring the energy and the work ethic, there's a spot for you on the team.
         </p>
         <div class="hero-actions">
           <a href="#apply" class="btn btn-primary">Start Your Application</a>
@@ -843,42 +861,15 @@
           <h2>Tap in<br>with us</h2>
           <p>If you stay ready, move right, and know how to work without all the extra, send that application in.</p>
           <ul class="role-list">
-            <li>Kitchen Staff / Cook <span>Fast pace</span></li>
-            <li>Front of House / Cashier, Host, or Packer <span>Guest facing</span></li>
-            <li>General Applications <span>Always open</span></li>
+            <li>Cook <span>Kitchen</span></li>
+            <li>Cashier <span>Front of house</span></li>
+            <li>Packer <span>Front of house</span></li>
+            <li>Team Leader <span>Leadership</span></li>
+            <li>Kitchen Director <span>Leadership</span></li>
           </ul>
           <div class="location">3050 M.L.K. Jr Dr. SW, Suite M · Atlanta, GA</div>
         </div>
       </aside>
-    </div>
-  </section>
-  <section class="why-section" id="why">
-    <div class="section-shell">
-      <div class="section-kicker"><span class="stencil-label">Why People Mess With Us</span></div>
-      <h2 class="section-title spray-behind">Why work with <span class="accent">The Bando</span></h2>
-      <p class="section-sub">This is not some soft little job posting. It's a culture-heavy spot with motion all day, standards that matter, and a team that has to stay locked in.</p>
-      <div class="why-grid">
-        <article class="why-card">
-          <div class="number">01</div>
-          <h3>Real Culture</h3>
-          <p>You get to be part of a real Atlanta brand, not some watered-down spot with no flavor.</p>
-        </article>
-        <article class="why-card">
-          <div class="number">02</div>
-          <h3>Strong Team</h3>
-          <p>We need people who know how to move together, communicate, and handle business without somebody babysitting them.</p>
-        </article>
-        <article class="why-card">
-          <div class="number">03</div>
-          <h3>Growth Potential</h3>
-          <p>If you come in solid, keep showing up, and do your job right, there is room to grow and level up.</p>
-        </article>
-        <article class="why-card">
-          <div class="number">04</div>
-          <h3>Fast Pace</h3>
-          <p>If you like pressure, fast movement, loud energy, and a place that stays active, you will fit right in.</p>
-        </article>
-      </div>
     </div>
   </section>
   <section class="positions-section" id="positions">
@@ -888,25 +879,55 @@
           <div class="section-kicker"><span class="stencil-label">Open Slots</span></div>
           <h2 class="section-title spray-behind">Current <span class="accent">Positions</span></h2>
         </div>
-        <p class="section-sub">Don't see your exact lane? Send the application anyway. We stay looking for dependable people who know how to work and stay on point.</p>
+        <p class="section-sub">We're open Wednesday through Sunday, 12pm to 9pm, with prep days on Tuesday. All roles are full-time.</p>
       </div>
       <div class="positions-list">
         <article class="job-card">
           <div class="job-copy">
-            <h3>Kitchen Staff / Cook</h3>
-            <div class="job-meta">Full-Time & Part-Time · <span>Atlanta, GA</span></div>
+            <h3>Cook</h3>
+            <div class="job-meta">Full-Time · <span>Atlanta, GA</span></div>
+            <p class="job-desc">You run the fryers and the line. Wings, sides and every order come off your station hot, right and on time. You keep your station clean, follow food safety, and help with prep.</p>
+            <p class="job-look"><strong>Looking for:</strong> kitchen experience, speed under pressure, and pride in what goes out the window.</p>
           </div>
           <a href="#apply" class="job-apply">Apply</a>
         </article>
         <article class="job-card">
           <div class="job-copy">
-            <h3>Front of House / Cashier, Host, or Packer</h3>
-            <div class="job-meta">Part-Time · <span>Atlanta, GA</span></div>
+            <h3>Cashier</h3>
+            <div class="job-meta">Full-Time · <span>Atlanta, GA</span></div>
+            <p class="job-desc">You&#39;re the first face people see. You greet every customer, ring orders on Square (card only), handle online and catering orders, and keep the front clean and moving.</p>
+            <p class="job-look"><strong>Looking for:</strong> customer service experience, a friendly attitude, and calm on a rush.</p>
+          </div>
+          <a href="#apply" class="job-apply">Apply</a>
+        </article>
+        <article class="job-card">
+          <div class="job-copy">
+            <h3>Packer</h3>
+            <div class="job-meta">Full-Time · <span>Atlanta, GA</span></div>
+            <p class="job-desc">You&#39;re the last check before food leaves the building. You pack every order to the ticket, sauces, sides and all, and make sure nothing&#39;s missing.</p>
+            <p class="job-look"><strong>Looking for:</strong> attention to detail and speed.</p>
+          </div>
+          <a href="#apply" class="job-apply">Apply</a>
+        </article>
+        <article class="job-card">
+          <div class="job-copy">
+            <h3>Team Leader</h3>
+            <div class="job-meta">Full-Time · <span>Atlanta, GA</span></div>
+            <p class="job-desc">You run the shift. You open and close the store, set stations, handle call-outs and rushes, and coach the team to the Bando standard.</p>
+            <p class="job-look"><strong>Looking for:</strong> shift-lead or management experience, and ServSafe Manager (or willing to get it within 30 days).</p>
+          </div>
+          <a href="#apply" class="job-apply">Apply</a>
+        </article>
+        <article class="job-card">
+          <div class="job-copy">
+            <h3>Kitchen Director</h3>
+            <div class="job-meta">Full-Time · <span>Atlanta, GA</span></div>
+            <p class="job-desc">You own the kitchen. You set prep, recipes, food quality and kitchen standards, manage inventory and ordering, and train the cooks.</p>
+            <p class="job-look"><strong>Looking for:</strong> kitchen management experience and ServSafe Manager.</p>
           </div>
           <a href="#apply" class="job-apply">Apply</a>
         </article>
       </div>
-      <p class="rolling-note">General applications stay open, so if you feel like you fit the vibe, send it through.</p>
     </div>
   </section>
   <section class="apply-section" id="apply">
@@ -957,14 +978,25 @@
               <label for="position">Position Applying For</label>
               <select id="position" name="Position" required>
                 <option value="" disabled selected>Select a position</option>
-                <option value="Kitchen Staff / Cook">Kitchen Staff / Cook</option>
-                <option value="Front of House / Cashier, Host, or Packer">Front of House / Cashier, Host, or Packer</option>
-                <option value="General Application">General Application (no specific role)</option>
+                <option value="Cook">Cook</option>
+                <option value="Cashier">Cashier</option>
+                <option value="Packer">Packer</option>
+                <option value="Team Leader">Team Leader</option>
+                <option value="Kitchen Director">Kitchen Director</option>
               </select>
             </div>
             <div class="field">
               <label for="availability">Availability</label>
-              <input type="text" id="availability" name="Availability" placeholder="Example: Friday–Sunday, open availability" required>
+              <input type="text" id="availability" name="Availability" placeholder="Example: Wednesday–Sunday, open availability" required>
+            </div>
+            <div class="field">
+              <label for="jobfair">Job Fair RSVP</label>
+              <select id="jobfair" name="Job Fair RSVP" required>
+                <option value="" disabled selected>Are you coming to the job fair?</option>
+                <option value="Tuesday, Dec 8">Yes, Tuesday, Dec 8 (11am–3pm)</option>
+                <option value="Tuesday, Dec 15">Yes, Tuesday, Dec 15 (11am–3pm)</option>
+                <option value="Can't make it">Can't make it, just applying</option>
+              </select>
             </div>
             <div class="field">
               <label for="resume">Resume Upload</label>
