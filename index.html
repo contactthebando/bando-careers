@@ -1097,12 +1097,8 @@
     const v = n => (applyForm.elements[n] || {}).value || '';
     const answers = { first: v('First Name'), last: v('Last Name'), email: v('Email'), phone: v('Phone'), position: v('Position'),
       availability: v('Availability'), jobfair: v('Job Fair RSVP'), message: v('Message') };
-    let file = null;
     const f = fileInput.files[0];
-    if (f && f.size < 8e6) {
-      file = await new Promise(res => { const r = new FileReader(); r.onload = () => res({ name: f.name, type: f.type, data: String(r.result).split(',')[1] }); r.onerror = () => res(null); r.readAsDataURL(f); });
-    }
-    // Save to the Supabase hiring dashboard and the Google Sheet at the same time (gives up after 12 seconds).
+    // Save to the Supabase hiring dashboard (it copies to the Google Sheet by itself). Gives up after 12 seconds.
     const SB_URL = 'https://yulvvnztnnywysevvwio.supabase.co';
     const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1bHZ2bnp0bm55d3lzZXZ2d2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTA4NDEsImV4cCI6MjExMTg4Njg0MX0.GjxVGY_XvvaFztAZucFHitLpnyUOQYjEfMapwLWVRcM';
     const SBH = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
@@ -1116,9 +1112,8 @@
       }
       await fetch(SB_URL + '/rest/v1/rpc/submit_rsvp', { method: 'POST', headers: { ...SBH, 'Content-Type': 'application/json' }, body: JSON.stringify({ a: answers, resume: path }) });
     })().catch(() => {});
-    const toGoogle = fetch(HIRING_API, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ type: 'rsvp', answers, file }) }).catch(() => {});
     try {
-      await Promise.race([Promise.all([toSupabase, toGoogle]), new Promise(r => setTimeout(r, 12000))]);
+      await Promise.race([toSupabase, new Promise(r => setTimeout(r, 12000))]);
     } catch (err) {}
     sentToDashboard = true;
     applyForm.submit();
