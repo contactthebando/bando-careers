@@ -1110,13 +1110,18 @@
         const up = await fetch(SB_URL + '/storage/v1/object/resumes/' + p, { method: 'POST', headers: { ...SBH, 'Content-Type': f.type || 'application/pdf' }, body: f });
         if (up.ok) path = p;
       }
-      await fetch(SB_URL + '/rest/v1/rpc/submit_rsvp', { method: 'POST', headers: { ...SBH, 'Content-Type': 'application/json' }, body: JSON.stringify({ a: answers, resume: path }) });
-    })().catch(() => {});
-    try {
-      await Promise.race([toSupabase, new Promise(r => setTimeout(r, 12000))]);
-    } catch (err) {}
+      const r = await fetch(SB_URL + '/rest/v1/rpc/submit_rsvp', { method: 'POST', headers: { ...SBH, 'Content-Type': 'application/json' }, body: JSON.stringify({ a: answers, resume: path }) });
+      return r.ok;
+    })().catch(() => false);
+    const saved = await Promise.race([toSupabase, new Promise(r => setTimeout(() => r(false), 12000))]);
     sentToDashboard = true;
-    applyForm.submit();
+    if (!saved) { applyForm.submit(); return; }   // dashboard didn't get it: fall back to the email form as before
+    // Saved to the dashboard. Send the email copy in the background (up to 8 seconds),
+    // then show the thank-you page even if the email service is having problems.
+    btn.textContent = 'Almost done...';
+    const email = fetch(applyForm.action, { method: 'POST', mode: 'no-cors', body: new FormData(applyForm) }).catch(() => {});
+    await Promise.race([email, new Promise(r => setTimeout(r, 8000))]);
+    location.href = 'https://contactthebando.github.io/bando-careers/thank-you.html';
   });
   document.querySelectorAll('.job-apply').forEach(btn => {
     btn.addEventListener('click', (e) => {
